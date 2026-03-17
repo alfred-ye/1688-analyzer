@@ -17,13 +17,14 @@ from src.parser import ExcelParser
 from src.database import Database
 
 
-def parse_and_save(file_path: Path, db: Database) -> dict:
+def parse_and_save(file_path: Path, db: Database, date_range: str = "") -> dict:
     """
     解析单个文件并保存到数据库
 
     Args:
         file_path: xls 文件路径
         db: 数据库实例
+        date_range: 日期范围（可选）
 
     Returns:
         处理结果统计
@@ -38,6 +39,13 @@ def parse_and_save(file_path: Path, db: Database) -> dict:
         # 获取 offer 信息和详情
         offers = parser.get_offers()
         details = parser.get_offer_details()
+
+        # 添加 dateRange 列（如果提供）
+        if date_range:
+            details["dateRange"] = date_range
+        else:
+            # 如果没有提供，使用空字符串
+            details["dateRange"] = ""
 
         # 保存到数据库
         result = db.insert_data(offers, details)

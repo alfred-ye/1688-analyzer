@@ -10,7 +10,10 @@
       "Bash(cmd:*)",
       "Bash(python -c \"import os; os.remove\\(''data/database.db''\\) if os.path.exists\\(''data/database.db''\\) else None; print\\(''Done''\\)\")",
       "Bash(find:*)",
-      "Bash(python -c \"import os; os.remove\\(''data/database.db''\\) if os.path.exists\\(''data/database.db''\\) else None\")"
+      "Bash(python -c \"import os; os.remove\\(''data/database.db''\\) if os.path.exists\\(''data/database.db''\\) else None\")",
+      "Bash(python:*)",
+      "Bash(ls:*)",
+      "Bash(xargs:*)"
     ]
   }
 }
