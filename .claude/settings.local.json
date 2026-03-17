@@ -5,7 +5,9 @@
       "Bash(python -m venv:*)",
       "Bash(.venv-homeScriptspip install -r requirements.txt)",
       "Bash(\".venv-home/Scripts/pip\" install -r requirements.txt)",
-      "Bash(.venv-home/Scripts/python:*)"
+      "Bash(.venv-home/Scripts/python:*)",
+      "Bash(dir:*)",
+      "Bash(cmd:*)"
     ]
   }
 }
