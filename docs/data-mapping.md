@@ -1,0 +1,37 @@
+# Data Mapping
+
+| 中文名称 | 字段名 |
+| ---- | ---- |
+| 商品ID | offerId |
+| 商品名称 | offerTitle |
+| 展现次数 | itemRevealCnt |
+| 广告展现次数 | itemAdRevealCnt |
+| 访客数 | uv |
+| 浏览量 | pv |
+| 广告点击次数 | itemAdGuidPv |
+| 点击转化率 | clickRate |
+| 详情页跳失率 | detailJumpRate |
+| 平均停留时长 | remainTime |
+| 下单买家数 | placeOrderByrCnt |
+| 下单金额 | crtOrdAmt |
+| 下单商品件数 | crtOrdItemQty |
+| 支付买家数 | payByrCnt |
+| 支付金额 | payAmt |
+| 支付商品件数 | payItemQty |
+| 支付新买家数 | payNewByrCnt |
+| 支付老买家数 | payOldByrCnt |
+| 支付转化率 | payRate |
+| 客单价 | perByrAmt |
+| 人均购买件数 | perPayCnt |
+| 件单价 | itemAvgPayAmt |
+| 收藏人数 | cltByrCnt |
+| 加购人数 | additionByrCnt |
+| 加购件数 | additionItemQty |
+| 通过购物车支付的买家数 | shopCartByrCnt |
+| 通过购物车支付的金额 | shopCartAmt |
+| 加购转化率 | visitCartRate |
+| 收藏转化率 | visitCltRate |
+| 申请退款金额 | applyRfdAmt |
+| 仅退款金额 | applyOnlyRfdAmt |
+| 退货退款金额 | applyMAndGRfdAmt |
+| 实际退款金额 | rfdAmt |
