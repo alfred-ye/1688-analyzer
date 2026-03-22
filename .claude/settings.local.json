@@ -13,7 +13,10 @@
       "Bash(python -c \"import os; os.remove\\(''data/database.db''\\) if os.path.exists\\(''data/database.db''\\) else None\")",
       "Bash(python:*)",
       "Bash(ls:*)",
-      "Bash(xargs:*)"
+      "Bash(xargs:*)",
+      "Bash(powershell:*)",
+      "Bash(chcp:*)",
+      "Bash(cat:*)"
     ]
   }
 }
