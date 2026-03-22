@@ -44,6 +44,7 @@ htmlcov/
 # 数据文件
 data/*.db
 data/downloads/*
+data/RPA/*
 !data/downloads/.gitkeep
 
 # 日志
