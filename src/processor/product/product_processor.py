@@ -19,8 +19,8 @@ from dataclasses import dataclass
 import sys
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from src.parser.excel_parser import ExcelParser
-from src.database.sqlite_db import Database
+from parser.excel_parser import ExcelParser
+from database.sqlite_db import Database
 
 
 # ==================== 配置 ====================
@@ -203,7 +203,8 @@ def process_products():
             print(f"\n数据库统计:")
             print(f"  offers: {report['db_stats']['offer_count']}")
             print(f"  offer_details: {report['db_stats']['detail_count']}")
-            print(f"  offer_details_history: {report['db_stats']['history_count']}")
+            if 'history_count' in report['db_stats']:
+                print(f"  offer_details_history: {report['db_stats']['history_count']}")
 
         return report
 
