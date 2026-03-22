@@ -3,7 +3,7 @@
 
 功能：
 1. 为 order_details 表添加 is_natural 字段（默认为1）
-2. 遍历 manmade_orders 表，与 order_details 表匹配
+2. 遍历 orders_manmade 表，与 order_details 表匹配
 3. 三要素（订单号、账号、金额）都匹配时，设置 is_natural = 0
 4. 订单号不匹配但账号和金额匹配时，输出候选订单供确认
 """
@@ -55,7 +55,7 @@ class OrderMatcher:
     def get_manmade_orders(self) -> List[Tuple]:
         """获取所有人造订单"""
         cursor = self.conn.cursor()
-        cursor.execute("SELECT order_id, account_name, amount FROM manmade_orders")
+        cursor.execute("SELECT order_id, account_name, amount FROM orders_manmade")
         return cursor.fetchall()
 
     def get_order_details(self, order_id: str) -> Optional[sqlite3.Row]:
@@ -180,10 +180,10 @@ class OrderMatcher:
         """确认订单匹配（订单号写错的情况）"""
         print(f"\n更新人造订单号: {manmade_order_id} -> {actual_order_id}")
 
-        # 更新 manmade_orders 表
+        # 更新 orders_manmade 表
         cursor = self.conn.cursor()
         cursor.execute("""
-            UPDATE manmade_orders
+            UPDATE orders_manmade
             SET order_id = ?
             WHERE order_id = ?
         """, (actual_order_id, manmade_order_id))

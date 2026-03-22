@@ -4,7 +4,7 @@
 功能：
 1. 从 data/downloads/orders-manmade 目录扫描 xlsx 文件
 2. 解析订单数据（订单号、用户名称、总金额）
-3. 存储到 SQLite 数据库 manmade_orders 表
+3. 存储到 SQLite 数据库 orders_manmade 表
 """
 
 import os
@@ -55,11 +55,11 @@ class ManmadeOrderDatabase:
             self.conn.close()
 
     def create_table(self):
-        """创建 manmade_orders 表"""
+        """创建 orders_manmade 表"""
         cursor = self.conn.cursor()
 
         cursor.execute("""
-            CREATE TABLE IF NOT EXISTS manmade_orders (
+            CREATE TABLE IF NOT EXISTS orders_manmade (
                 order_id TEXT,
                 account_name TEXT,
                 amount TEXT,
@@ -72,7 +72,7 @@ class ManmadeOrderDatabase:
         # 创建索引
         cursor.execute("""
             CREATE INDEX IF NOT EXISTS idx_manmade_account
-            ON manmade_orders(account_name)
+            ON orders_manmade(account_name)
         """)
 
         self.conn.commit()
@@ -81,7 +81,7 @@ class ManmadeOrderDatabase:
         """检查订单是否已存在"""
         cursor = self.conn.cursor()
         cursor.execute(
-            "SELECT 1 FROM manmade_orders WHERE order_id = ? AND source_file = ?",
+            "SELECT 1 FROM orders_manmade WHERE order_id = ? AND source_file = ?",
             (order_id, source_file)
         )
         return cursor.fetchone() is not None
@@ -94,7 +94,7 @@ class ManmadeOrderDatabase:
         if self.order_exists(order.order_id, order.source_file):
             # 更新
             cursor.execute("""
-                UPDATE manmade_orders SET
+                UPDATE orders_manmade SET
                     account_name = ?,
                     amount = ?,
                     created_at = ?
@@ -107,7 +107,7 @@ class ManmadeOrderDatabase:
         else:
             # 插入
             cursor.execute("""
-                INSERT INTO manmade_orders VALUES (?, ?, ?, ?, ?)
+                INSERT INTO orders_manmade VALUES (?, ?, ?, ?, ?)
             """, (
                 order.order_id, order.account_name, order.amount,
                 order.source_file, order.created_at
@@ -118,15 +118,15 @@ class ManmadeOrderDatabase:
         """获取统计信息"""
         cursor = self.conn.cursor()
 
-        cursor.execute("SELECT COUNT(*) FROM manmade_orders")
+        cursor.execute("SELECT COUNT(*) FROM orders_manmade")
         total = cursor.fetchone()[0]
 
-        cursor.execute("SELECT SUM(CAST(amount AS INTEGER)) FROM manmade_orders")
+        cursor.execute("SELECT SUM(CAST(amount AS INTEGER)) FROM orders_manmade")
         total_amount_fen = cursor.fetchone()[0] or 0
 
         cursor.execute("""
             SELECT source_file, COUNT(*) as count, SUM(CAST(amount AS INTEGER)) as amount
-            FROM manmade_orders
+            FROM orders_manmade
             GROUP BY source_file
         """)
         by_file = {row[0]: {'count': row[1], 'amount': row[2]} for row in cursor.fetchall()}

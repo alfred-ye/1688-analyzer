@@ -17,7 +17,9 @@
       "Bash(powershell:*)",
       "Bash(chcp:*)",
       "Bash(cat:*)",
-      "Bash(cd:*)"
+      "Bash(cd:*)",
+      "Bash(git checkout:*)",
+      "Bash(if exist:*)"
     ]
   }
 }

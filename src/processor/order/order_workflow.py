@@ -3,7 +3,7 @@
 
 功能：
 1. 读取 data/downloads/orders 中的订单数据，导入 order_details 表
-2. 读取 data/downloads/orders-manmade 中的人造订单数据，导入 manmade_orders 表并保存为 JSON
+2. 读取 data/downloads/orders-manmade 中的人造订单数据，导入 orders_manmade 表并保存为 JSON
 3. 匹配订单，更新 is_natural 字段
 4. 输出差异项和统计信息
 """
@@ -88,10 +88,10 @@ class WorkflowDatabase:
         """获取人造订单统计信息"""
         cursor = self.conn.cursor()
 
-        cursor.execute("SELECT COUNT(*) FROM manmade_orders")
+        cursor.execute("SELECT COUNT(*) FROM orders_manmade")
         total = cursor.fetchone()[0]
 
-        cursor.execute("SELECT SUM(CAST(amount AS INTEGER)) FROM manmade_orders")
+        cursor.execute("SELECT SUM(CAST(amount AS INTEGER)) FROM orders_manmade")
         total_amount = cursor.fetchone()[0] or 0
 
         return {
@@ -162,6 +162,11 @@ def import_manmade_orders() -> Tuple[int, int, int]:
     print("步骤2：导入人造订单数据")
     print("="*60)
 
+    # 先整理文件（重命名不符合格式的文件）
+    print("\n[整理文件名格式]")
+    from src.processor.order.file_organizer import organize_manmade_files
+    organize_manmade_files(dry_run=False)
+
     from src.processor.order.manmade_order_processor import ManmadeOrderDatabase, ManmadeOrder, scan_xlsx_files, parse_xlsx_file
 
     # 创建JSON输出目录
@@ -223,7 +228,7 @@ def match_orders() -> Dict:
     cursor = conn.cursor()
 
     # 获取所有人造订单
-    cursor.execute("SELECT rowid, order_id, account_name, amount, source_file FROM manmade_orders")
+    cursor.execute("SELECT rowid, order_id, account_name, amount, source_file FROM orders_manmade")
     manmade_orders = cursor.fetchall()
 
     print(f"共 {len(manmade_orders)} 条人造订单需要匹配")
@@ -304,15 +309,15 @@ def match_orders() -> Dict:
                 # 更新manmade_orders表中的订单号
                 # 先删除可能存在的重复记录（相同order_id和source_file）
                 cursor.execute("""
-                    DELETE FROM manmade_orders WHERE order_id = ? AND source_file = ?
+                    DELETE FROM orders_manmade WHERE order_id = ? AND source_file = ?
                 """, (confirmed_order_id, source_file))
                 # 再删除当前错误的记录
                 cursor.execute("""
-                    DELETE FROM manmade_orders WHERE rowid = ?
+                    DELETE FROM orders_manmade WHERE rowid = ?
                 """, (rowid,))
                 # 插入正确的记录
                 cursor.execute("""
-                    INSERT INTO manmade_orders (order_id, account_name, amount, source_file, created_at)
+                    INSERT INTO orders_manmade (order_id, account_name, amount, source_file, created_at)
                     VALUES (?, ?, ?, ?, datetime('now'))
                 """, (confirmed_order_id, account, amount, source_file))
                 conn.commit()
@@ -374,17 +379,24 @@ def save_json_files(confirmed_orders: List[Dict]):
     cursor = conn.cursor()
 
     # 获取所有确认后的订单
-    cursor.execute("SELECT DISTINCT source_file FROM manmade_orders")
+    cursor.execute("SELECT DISTINCT source_file FROM orders_manmade")
     source_files = cursor.fetchall()
 
     for source_file_row in source_files:
         source_file = source_file_row[0]
+
+        # 检查文件是否仍在主目录中（不在 duplicates 文件夹中）
+        file_path = MANMADE_DIR / source_file
+        if not file_path.exists():
+            # 文件不存在或已被移动到 duplicates 文件夹，跳过
+            continue
+
         print(f"  处理: {source_file}")
 
         # 获取该文件的所有订单
         cursor.execute("""
             SELECT order_id, account_name, amount, source_file
-            FROM manmade_orders
+            FROM orders_manmade
             WHERE source_file = ?
         """, (source_file,))
         orders = cursor.fetchall()
@@ -531,7 +543,7 @@ class OrderWorkflow:
         print(f"  总订单数: {after_stats['total']}")
         print(f"  自然订单: {after_stats['natural']}")
         print(f"  人造订单: {after_stats['manmade']}")
-        print(f"\nmanmade_orders 表:")
+        print(f"\norders_manmade 表:")
         print(f"  总记录数: {manmade_stats['total']}")
         print(f"  总金额: ¥{manmade_stats['total_amount'] / 100:.2f}")
 
