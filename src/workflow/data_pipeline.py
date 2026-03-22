@@ -22,7 +22,7 @@ class DataPipeline:
         self,
         cookie: str,
         save_dir: str | Path = "data/downloads/products",
-        db_path: str | Path = "data/database.db"
+        db_path: str | Path = "data/database_1688.db"
     ):
         """
         初始化数据流水线

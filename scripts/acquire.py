@@ -54,8 +54,8 @@ def main():
     parser.add_argument(
         "--db-path",
         type=str,
-        default="data/database.db",
-        help="数据库路径（默认: data/database.db）"
+        default="data/database_1688.db",
+        help="数据库路径（默认: data/database_1688.db）"
     )
 
     parser.add_argument(

@@ -174,7 +174,7 @@ WHERE h1.month = '2026-01' AND h2.month = '2026-02';
 
 ## 文件位置
 
-- 数据库文件: `data/database.db`
+- 数据库文件: `data/database_1688.db`
 - 下载文件: `data/downloads/product_details_YYYYMMDD_YYYYMMDD_page_N.xls`
 
 ## 技术栈

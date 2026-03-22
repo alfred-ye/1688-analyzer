@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 
 ORDERS_DIR = Path("data/downloads/orders")
 MANMADE_DIR = Path("data/downloads/orders-manmade")
-DATABASE_PATH = Path("data/database.db")
+DATABASE_PATH = Path("data/database_1688.db")
 MANMADE_JSON_DIR = Path("data/downloads/orders-manmade/json")
 
 

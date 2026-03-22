@@ -20,7 +20,7 @@ from dataclasses import dataclass
 # ==================== 配置 ====================
 
 DOWNLOAD_DIR = Path("data/downloads/orders-manmade")
-DATABASE_PATH = Path("data/database.db")
+DATABASE_PATH = Path("data/database_1688.db")
 
 
 # ==================== 数据类定义 ====================

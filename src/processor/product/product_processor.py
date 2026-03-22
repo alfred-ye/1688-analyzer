@@ -26,7 +26,7 @@ from src.database.sqlite_db import Database
 # ==================== 配置 ====================
 
 PRODUCTS_DIR = Path("data/downloads/products")
-DATABASE_PATH = Path("data/database.db")
+DATABASE_PATH = Path("data/database_1688.db")
 
 
 # ==================== 商品处理器 ====================

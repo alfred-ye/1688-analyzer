@@ -63,7 +63,7 @@ HISTORY_COLUMNS = [
 class Database:
     """数据库操作类"""
 
-    def __init__(self, db_path: str | Path = "data/database.db"):
+    def __init__(self, db_path: str | Path = "data/database_1688.db"):
         """
         初始化数据库
 
@@ -417,7 +417,7 @@ class Database:
             return [row["month"] for row in cursor.fetchall()]
 
 
-def init_database(db_path: str | Path = "data/database.db") -> Database:
+def init_database(db_path: str | Path = "data/database_1688.db") -> Database:
     """
     便捷函数：初始化数据库并返回 Database 实例
 

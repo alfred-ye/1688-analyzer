@@ -57,7 +57,7 @@ acquire_data(
     total_pages: int,
     date_range: str,        # "2026-01-01|2026-01-31"
     cookie: str,
-    db_path: str = "data/database.db",
+    db_path: str = "data/database_1688.db",
     downloads_dir: str = "data/downloads",
     auto_archive: bool = False
 ) -> Dict[str, Any]
@@ -147,7 +147,7 @@ python scripts/acquire.py \
 ```python
 from src.database import Database
 
-db = Database("data/database.db")
+db = Database("data/database_1688.db")
 report = db.upsert_with_report(offers_df, details_df)
 
 print(f"新增: {report['new']}")
@@ -167,7 +167,7 @@ python scripts/archive.py --month 2026-01
 ```python
 from src.database import Database
 
-db = Database("data/database.db")
+db = Database("data/database_1688.db")
 
 # 归档到指定月份
 result = db.archive_month("2026-01")

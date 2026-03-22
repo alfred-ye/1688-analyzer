@@ -28,7 +28,7 @@ class MainWorkflow:
         Args:
             db_path: 数据库路径，默认使用项目配置的路径
         """
-        self.db_path = db_path or Path("data/database.db")
+        self.db_path = db_path or Path("data/database_1688.db")
 
     def run_products(self, files=None) -> Dict[str, Any]:
         """

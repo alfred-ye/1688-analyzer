@@ -57,7 +57,7 @@ def acquire_data(
     total_pages: int,
     date_range: str,
     cookie: str,
-    db_path: str | Path = "data/database.db",
+    db_path: str | Path = "data/database_1688.db",
     downloads_dir: str | Path = "data/downloads/products",
     order_by: str = "payByrCnt",
     url_spm: str = "a360g.21173732.0.0.4877410cMj1uRB"

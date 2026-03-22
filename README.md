@@ -48,7 +48,7 @@ python verify_setup.py
 │   └── utils/           # 工具函数
 ├── data/
 │   ├── downloads/       # 下载的文件
-│   └── database.db      # SQLite 数据库
+│   └── database_1688.db      # SQLite 数据库
 └── tests/               # 测试
 ```
 

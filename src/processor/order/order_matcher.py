@@ -15,7 +15,7 @@ from typing import List, Tuple, Optional
 
 # ==================== 配置 ====================
 
-DATABASE_PATH = Path("data/database.db")
+DATABASE_PATH = Path("data/database_1688.db")
 
 
 # ==================== 数据库操作 ====================

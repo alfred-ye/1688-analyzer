@@ -27,7 +27,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 │   └── utils/           # 工具函数
 ├── data/
 │   ├── downloads/       # 下载的文件存储目录
-│   └── database.db      # SQLite 数据库文件
+│   └── database_1688.db      # SQLite 数据库文件
 ├── tests/               # 测试文件
 ├── .venv-home/          # Python 虚拟环境
 ├── pyproject.toml       # 项目配置
@@ -87,7 +87,7 @@ Excel 解析模块，使用 pandas 读取和解析 xls/xlsx 文件。
 
 ## 数据库
 
-项目使用 SQLite 数据库，数据库文件位于 `data/database.db`。
+项目使用 SQLite 数据库，数据库文件位于 `data/database_1688.db`。
 
 ## 注意事项
 
