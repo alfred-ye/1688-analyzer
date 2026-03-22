@@ -1,4 +1,4 @@
-"""数据采集脚本
+"""商品数据采集脚本
 
 完整数据采集流程：下载 → 解析 → 存储 → 报告
 
@@ -17,11 +17,11 @@ from src.workflow import acquire_data, print_acquisition_report
 
 
 # 默认 Cookie（请替换为实际值）
-DEFAULT_COOKIE = ""
+DEFAULT_COOKIE = """  # 请填入你的 Cookie
 
 
 def main():
-    parser = argparse.ArgumentParser(description="1688 数据采集工具")
+    parser = argparse.ArgumentParser(description="1688 商品数据采集工具")
 
     parser.add_argument(
         "--start-page",
@@ -41,7 +41,7 @@ def main():
         "--date-range",
         type=str,
         required=True,
-        help='日期范围，格式 "YYYY-MM-DD|YYYY-MM-DD"'
+        help='日期范围，格式 "YYYY-MM-DD|YYYY-MM-DD""
     )
 
     parser.add_argument(
@@ -61,29 +61,27 @@ def main():
     parser.add_argument(
         "--downloads-dir",
         type=str,
-        default="data/downloads",
-        help="下载目录（默认: data/downloads）"
-    )
-
-    parser.add_argument(
-        "--auto-archive",
-        action="store_true",
-        help="自动归档上月数据"
+        default="data/downloads/products",
+        help="下载目录（默认: data/downloads/products）"
     )
 
     args = parser.parse_args()
 
+    if not args.cookie or args.cookie.strip() == '':
+        print('[错误] 请提供 Cookie 参数或在脚本中设置 DEFAULT_COOKIE')
+        return 1
+
     print("=" * 70)
-    print("1688-analyzer - 数据采集")
+    print("1688-analyzer - 商品数据采集")
     print("=" * 70)
 
-    print(f"\n[配置信息]")
+    print(f"
+[配置信息]")
     print(f"  起始页码: {args.start_page}")
     print(f"  总页数: {args.total_pages}")
     print(f"  日期范围: {args.date_range}")
     print(f"  数据库: {args.db_path}")
     print(f"  下载目录: {args.downloads_dir}")
-    print(f"  自动归档: {'是' if args.auto_archive else '否'}")
 
     # 执行数据采集
     report = acquire_data(
@@ -92,8 +90,7 @@ def main():
         date_range=args.date_range,
         cookie=args.cookie,
         db_path=args.db_path,
-        downloads_dir=args.downloads_dir,
-        auto_archive=args.auto_archive
+        downloads_dir=args.downloads_dir
     )
 
     # 打印报告

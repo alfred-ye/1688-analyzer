@@ -21,7 +21,7 @@ class DataPipeline:
     def __init__(
         self,
         cookie: str,
-        save_dir: str | Path = "data/downloads",
+        save_dir: str | Path = "data/downloads/products",
         db_path: str | Path = "data/database.db"
     ):
         """

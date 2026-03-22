@@ -168,7 +168,7 @@ def parse_xlsx_file(file_path: Path) -> List[ManmadeOrder]:
 
     try:
         # 读取 Excel 文件
-        df = pd.read_excel(file_path)
+        df = pd.read_excel(file_path, dtype=str)  # 强制所有列为字符串，避免大数字丢失精度
 
         if len(df) < 3:
             print(f"  警告: 文件数据行数不足 ({len(df)} 行)")

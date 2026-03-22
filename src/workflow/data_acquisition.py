@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Optional, List, Dict, Any
 import pandas as pd
 
-from src.downloader import BatchDownloader
+from src.downloader.sycm import download_1688_products
 from src.parser import ExcelParser
 from src.database import Database
 
@@ -58,7 +58,7 @@ def acquire_data(
     date_range: str,
     cookie: str,
     db_path: str | Path = "data/database.db",
-    downloads_dir: str | Path = "data/downloads",
+    downloads_dir: str | Path = "data/downloads/products",
     order_by: str = "payByrCnt",
     url_spm: str = "a360g.21173732.0.0.4877410cMj1uRB"
 ) -> Dict[str, Any]:
@@ -90,7 +90,6 @@ def acquire_data(
 
     # 1. 下载数据
     print(f"[下载数据] 页码: {start_page}-{start_page + total_pages - 1}")
-    downloader = BatchDownloader(cookie=cookie, save_dir=downloads_dir)
 
     # 构建 URL 模板
     url_template = (
@@ -113,11 +112,14 @@ def acquire_data(
     # 将页码替换为 {page} 占位符
     filename_template = sample_filename.replace('_page_1', '_page_{page}')
 
-    files, failed = downloader.download(
-        url_template=url_template,
+    files, failed = download_1688_products(
+        cookie=cookie,
         total_pages=total_pages,
+        date_range=date_range,
         start_page=start_page,
-        filename_template=filename_template
+        order_by=order_by,
+        url_template=url_template,
+        save_dir=downloads_dir
     )
 
     if not files:
@@ -174,7 +176,7 @@ def acquire_data(
                 current_data_month = extract_month_from_date_range(current_date_range)
 
                 # 只有当前数据的月份与要插入的数据不同时，才归档
-                if current_data_month != current_month:
+                if current_data_month \!= current_month:
                     print(f"  [自动归档] 将 {current_data_month} 数据归档到历史表")
                     archive_result = db.archive_month(current_data_month)
                     print(f"  已归档 {archive_result['archived']} 条记录")
@@ -209,7 +211,8 @@ def print_acquisition_report(report: Dict[str, Any]):
     Args:
         report: acquire_data 返回的报告字典
     """
-    print("\n" + "=" * 70)
+    print("
+" + "=" * 70)
     print("[数据采集报告]")
     print("=" * 70)
 
@@ -217,29 +220,35 @@ def print_acquisition_report(report: Dict[str, Any]):
         print(f"  [错误] {report['message']}")
         return
 
-    print(f"\n[文件处理]")
+    print(f"
+[文件处理]")
     for f in report["files"]:
         print(f"  - {Path(f).name}")
 
-    print(f"\n[数据统计]")
+    print(f"
+[数据统计]")
     print(f"  处理数据: {report['data_count']} 条")
     print(f"  新增 offer: {report['new']} 个")
     print(f"  修改 offer: {report['modified']} 个")
     print(f"  无变化 offer: {report['unchanged']} 个")
 
     if report["modifications"]:
-        print(f"\n[修改明细]")
+        print(f"
+[修改明细]")
         for mod in report["modifications"]:
             print(f"  offerId: {mod['offerId']}")
             print(f"    旧标题: {mod['old_title']}")
             print(f"    新标题: {mod['new_title']}")
 
     if report.get("archived_months"):
-        print(f"\n[归档信息]")
+        print(f"
+[归档信息]")
         print(f"  已归档月份: {', '.join(report['archived_months'])}")
 
-    print(f"\n[数据库统计]")
+    print(f"
+[数据库统计]")
     print(f"  offers 表: {report['db_stats']['offer_count']} 条")
     print(f"  offer_details 表: {report['db_stats']['detail_count']} 条")
 
-    print("\n" + "=" * 70)
+    print("
+" + "=" * 70)

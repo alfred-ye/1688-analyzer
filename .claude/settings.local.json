@@ -16,7 +16,8 @@
       "Bash(xargs:*)",
       "Bash(powershell:*)",
       "Bash(chcp:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(cd:*)"
     ]
   }
 }

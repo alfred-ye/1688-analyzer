@@ -6,7 +6,7 @@ from .http_downloader import (
     build_headers,
     get_extension_from_content_type,
 )
-from .batch_downloader import BatchDownloader, download_1688, DEFAULT_1688_URL_TEMPLATE
+from .batch_downloader import BatchDownloader
 
 __all__ = [
     "HttpDownloader",
@@ -14,6 +14,4 @@ __all__ = [
     "build_headers",
     "get_extension_from_content_type",
     "BatchDownloader",
-    "download_1688",
-    "DEFAULT_1688_URL_TEMPLATE",
 ]
